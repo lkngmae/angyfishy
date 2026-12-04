@@ -1,7 +1,5 @@
 # 🐟 Angy Fish
 
-![Image of the Billy Bass used for Angy Fish, based on a DIY Billy Bass made by Cian911](./images/billy.JPG)
-
 Angy Fish is a Big Mouth Billy Bass that **tells people off when the room gets too loud**.
 An ESP32 listens through an I²S microphone; when the sound level jumps relative to the room's
 normal background level, the fish picks a phrase from a bank ("Shut up!", "Quiet in here!",
