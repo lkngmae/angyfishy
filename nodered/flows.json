@@ -1,0 +1,582 @@
+[
+  {
+    "id": "b17f000000000001",
+    "type": "tab",
+    "label": "Angy Fish dashboard",
+    "disabled": false,
+    "info": "Angy Fish MQTT telemetry, dashboard, and event log."
+  },
+  {
+    "id": "b17f000000000002",
+    "type": "ui-base",
+    "name": "Angy Fish",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "b17f000000000003",
+    "type": "ui-theme",
+    "name": "Angy Fish theme",
+    "colors": {
+      "surface": "#0064a4",
+      "primary": "#0064a4",
+      "bgPage": "#f8fafc",
+      "groupBg": "#ffffff",
+      "groupOutline": "#e2e8f0"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "6px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "b17f000000000004",
+    "type": "ui-page",
+    "name": "Angy Fish",
+    "ui": "b17f000000000002",
+    "path": "/angyfish",
+    "icon": "waves",
+    "layout": "grid",
+    "theme": "b17f000000000003",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "b17f000000000005",
+    "type": "ui-group",
+    "name": "Live loudness",
+    "page": "b17f000000000004",
+    "width": 6,
+    "height": 1,
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "b17f000000000006",
+    "type": "ui-group",
+    "name": "History",
+    "page": "b17f000000000004",
+    "width": 12,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "b17f000000000007",
+    "type": "ui-group",
+    "name": "Device",
+    "page": "b17f000000000004",
+    "width": 6,
+    "height": 1,
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "b17f000000000008",
+    "type": "ui-group",
+    "name": "Last interaction",
+    "page": "b17f000000000004",
+    "width": 6,
+    "height": 1,
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "b17f000000000009",
+    "type": "tls-config",
+    "name": "Verify broker certificate",
+    "cert": "",
+    "key": "",
+    "ca": "",
+    "certname": "",
+    "keyname": "",
+    "caname": "",
+    "servername": "",
+    "verifyservercert": true,
+    "alpnprotocol": ""
+  },
+  {
+    "id": "b17f00000000000a",
+    "type": "mqtt-broker",
+    "name": "Angy Fish MQTT broker",
+    "broker": "l01d7130.ala.us-east-1.emqxsl.com",
+    "port": "8883",
+    "tls": "b17f000000000009",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": true,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "b17f00000000000b",
+    "type": "comment",
+    "z": "b17f000000000001",
+    "name": "Configure broker credentials, then Deploy",
+    "info": "Open the Angy Fish MQTT broker config and enter the broker host plus a dashboard-only, read-only MQTT username/password. Do not reuse the device credentials. Keep TLS certificate verification enabled. Dashboard: http://localhost:1880/dashboard/angyfish",
+    "x": 260,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "b17f00000000000c",
+    "type": "mqtt in",
+    "z": "b17f000000000001",
+    "name": "Relative loudness",
+    "topic": "angyfish/angyfish-01/loudness",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b17f00000000000a",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 120,
+    "wires": [
+      [
+        "b17f000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "b17f000000000010",
+    "type": "function",
+    "z": "b17f000000000001",
+    "name": "Format loudness data",
+    "func": "var data = msg.payload;\nif (!data || typeof data !== \"object\") return null;\nvar relative = Number(data.relative_db);\nvar threshold = Number(data.threshold_db);\nif (!isFinite(relative) || !isFinite(threshold)) return null;\nvar timestamp = Date.now();\nvar chartMessages = [\n    { topic: \"Relative level\", payload: relative, timestamp: timestamp },\n    { topic: \"Trigger threshold\", payload: threshold, timestamp: timestamp }\n];\nvar summary = \"Fast: \" + Number(data.fast_rms).toFixed(4) +\n    \" RMS | Ambient baseline: \" + Number(data.baseline_rms).toFixed(4) +\n    \" RMS | Trigger threshold: \" + Number(data.threshold_rms).toFixed(4) +\n    \" RMS | Detector: \" + (data.armed ? \"armed\" : \"paused\");\nreturn [\n    { payload: relative },\n    chartMessages,\n    { payload: summary }\n];\n",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 120,
+    "wires": [
+      [
+        "b17f000000000011"
+      ],
+      [
+        "b17f000000000012"
+      ],
+      [
+        "b17f000000000013"
+      ]
+    ]
+  },
+  {
+    "id": "b17f000000000011",
+    "type": "ui-gauge",
+    "z": "b17f000000000001",
+    "name": "Relative level gauge",
+    "group": "b17f000000000005",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 6,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Fast loudness above ambient",
+    "alwaysShowTitle": true,
+    "units": "dB",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": -20,
+        "color": "#60a5fa"
+      },
+      {
+        "from": 6,
+        "color": "#f59e0b"
+      },
+      {
+        "from": 12,
+        "color": "#dc2626"
+      }
+    ],
+    "min": -20,
+    "max": 20,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 670,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "b17f000000000012",
+    "type": "ui-chart",
+    "z": "b17f000000000001",
+    "group": "b17f000000000006",
+    "name": "Relative loudness history",
+    "label": "Relative level and trigger threshold",
+    "order": 1,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": "timestamp",
+    "xAxisPropertyType": "msg",
+    "xAxisType": "time",
+    "xAxisFormat": "HH:mm:ss",
+    "yAxisLabel": "dB above ambient",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "yAxisType": "linear",
+    "yAxisFormat": "",
+    "minY": "-20",
+    "maxY": "20",
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 3,
+    "showLegend": true,
+    "removeOlder": 1,
+    "removeOlderUnit": "3600",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0064a4",
+      "#dc2626"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "legendColor": "#000000",
+    "className": "",
+    "x": 680,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b17f000000000013",
+    "type": "ui-text",
+    "z": "b17f000000000001",
+    "group": "b17f000000000005",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "name": "Loudness details",
+    "label": "Detector readings",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 14,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 670,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "b17f000000000014",
+    "type": "mqtt in",
+    "z": "b17f000000000001",
+    "name": "Device status",
+    "topic": "angyfish/angyfish-01/status",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "b17f00000000000a",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 300,
+    "wires": [
+      [
+        "b17f000000000015",
+        "b17f00000000001c"
+      ]
+    ]
+  },
+  {
+    "id": "b17f000000000015",
+    "type": "ui-text",
+    "z": "b17f000000000001",
+    "group": "b17f000000000007",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "name": "Online status",
+    "label": "Device status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 400,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "b17f000000000016",
+    "type": "mqtt in",
+    "z": "b17f000000000001",
+    "name": "Heartbeat",
+    "topic": "angyfish/angyfish-01/heartbeat",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b17f00000000000a",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 380,
+    "wires": [
+      [
+        "b17f000000000017"
+      ]
+    ]
+  },
+  {
+    "id": "b17f000000000017",
+    "type": "function",
+    "z": "b17f000000000001",
+    "name": "Format heartbeat",
+    "func": "var data = msg.payload;\nif (!data || typeof data !== \"object\") return null;\nreturn {\n    payload: \"Last heartbeat: \" + (data.ts || \"time sync pending\") +\n        \" | Wi-Fi: \" + data.rssi_dbm + \" dBm\" +\n        \" | Uptime: \" + data.uptime_s + \" s\" +\n        \" | Interactions today: \" + data.interactions_today\n};\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 380,
+    "wires": [
+      [
+        "b17f000000000018"
+      ]
+    ]
+  },
+  {
+    "id": "b17f000000000018",
+    "type": "ui-text",
+    "z": "b17f000000000001",
+    "group": "b17f000000000007",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "name": "Heartbeat details",
+    "label": "Heartbeat",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 14,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 650,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "b17f000000000019",
+    "type": "mqtt in",
+    "z": "b17f000000000001",
+    "name": "Interactions",
+    "topic": "angyfish/angyfish-01/interaction",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b17f00000000000a",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 480,
+    "wires": [
+      [
+        "b17f00000000001a",
+        "b17f00000000001c"
+      ]
+    ]
+  },
+  {
+    "id": "b17f00000000001a",
+    "type": "function",
+    "z": "b17f000000000001",
+    "name": "Format latest interaction",
+    "func": "var data = msg.payload;\nif (!data || typeof data !== \"object\") return null;\nvar level = Number(data.mic_rms);\nif (!isFinite(level)) return null;\nreturn {\n    payload: \"Interaction #\" + data.seq + \" at \" +\n        (data.ts || \"time sync pending\") + \" | Trigger level: \" +\n        level.toFixed(4) + \" RMS (\" + (20 * Math.log(level) / Math.LN10).toFixed(1) + \" dBFS)\"\n};\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 480,
+    "wires": [
+      [
+        "b17f00000000001b"
+      ]
+    ]
+  },
+  {
+    "id": "b17f00000000001b",
+    "type": "ui-text",
+    "z": "b17f000000000001",
+    "group": "b17f000000000008",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "name": "Latest interaction",
+    "label": "Last loudness event",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 14,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 670,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "b17f00000000001c",
+    "type": "function",
+    "z": "b17f000000000001",
+    "name": "Format event log line",
+    "func": "var receivedAt = new Date().toISOString();\nvar record;\nif (typeof msg.topic === \"string\" && msg.topic.endsWith(\"/interaction\")) {\n    var interaction = msg.payload;\n    if (!interaction || typeof interaction !== \"object\") return null;\n    var level = Number(interaction.mic_rms);\n    if (!isFinite(level)) return null;\n    record = {\n        received_at: receivedAt,\n        event: \"threshold_exceeded\",\n        device_id: interaction.device_id || \"angyfish-01\",\n        event_time: interaction.ts || null,\n        sequence: interaction.seq,\n        mic_rms: level\n    };\n} else if (typeof msg.topic === \"string\" && msg.topic.endsWith(\"/status\")) {\n    var state = String(msg.payload).trim();\n    if (state !== \"online\" && state !== \"offline\") return null;\n    record = {\n        received_at: receivedAt,\n        event: \"device_status\",\n        device_id: \"angyfish-01\",\n        status: state,\n        retained: Boolean(msg.retain)\n    };\n} else {\n    return null;\n}\nmsg.payload = JSON.stringify(record);\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 560,
+    "wires": [
+      [
+        "b17f00000000001d"
+      ]
+    ]
+  },
+  {
+    "id": "b17f00000000001d",
+    "type": "file",
+    "z": "b17f000000000001",
+    "name": "Append event history",
+    "filename": "angyfish-events.jsonl",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "x": 670,
+    "y": 560,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b17f00000000001e",
+    "type": "comment",
+    "z": "b17f000000000001",
+    "name": "Persistent event log",
+    "info": "Threshold events and device online/offline status are appended as JSON Lines to angyfish-events.jsonl (relative to Node-RED's user directory). Change the File node filename to an absolute path if preferred. Retained status snapshots are marked with retained:true.",
+    "x": 410,
+    "y": 620,
+    "wires": []
+  }
+]

@@ -1,0 +1,7 @@
+.pio/
+.vscode/
+.esphome/
+__pycache__/
+*.pyc
+include/secrets.h
+secrets.yaml
