@@ -56,11 +56,11 @@ def synth(spoken, out_wav):
         )
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw),
-             # trim leading/trailing silence, level out, short fades, resample
+             # trim leading/trailing silence, level out, short fade-in, resample
              "-af",
              "silenceremove=start_periods=1:start_threshold=-45dB,"
              "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
-             "loudnorm=I=-14:TP=-1.5:LRA=7,afade=t=in:d=0.01,afade=t=out:d=0.05",
+             "loudnorm=I=-14:TP=-1.5:LRA=7,afade=t=in:d=0.01",
              "-ar", str(SAMPLE_RATE), "-ac", "1", "-sample_fmt", "s16",
              str(out_wav)],
             check=True,
